@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="docs/assets/logo.svg" alt="fumasignal-mcp logo" width="96" />
   <h1>fumasignal-mcp</h1>
   <p>🚀 An MCP server that lets AI assistants search and read <strong>any <a href="https://fumadocs.dev">Fumadocs</a></strong> documentation site.</p>
   <p>
