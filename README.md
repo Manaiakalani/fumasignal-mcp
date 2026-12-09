@@ -1,10 +1,19 @@
-# fumasignal-mcp
-
-> 🚀 An MCP server that lets AI assistants search and read **any [Fumadocs](https://fumadocs.dev)** documentation site.
-
-[![npm](https://img.shields.io/npm/v/fumasignal-mcp.svg)](https://www.npmjs.com/package/fumasignal-mcp)
-[![CI](https://github.com/Manaiakalani/fumasignal-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Manaiakalani/fumasignal-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<div align="center">
+  <h1>fumasignal-mcp</h1>
+  <p>🚀 An MCP server that lets AI assistants search and read <strong>any <a href="https://fumadocs.dev">Fumadocs</a></strong> documentation site.</p>
+  <p>
+    <a href="https://www.npmjs.com/package/fumasignal-mcp"><img src="https://img.shields.io/npm/v/fumasignal-mcp.svg" alt="npm" /></a>
+    <a href="https://github.com/Manaiakalani/fumasignal-mcp/actions/workflows/ci.yml"><img src="https://github.com/Manaiakalani/fumasignal-mcp/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
+  </p>
+  <p>
+    <a href="#features">Features</a> &middot;
+    <a href="#quick-start">Quick start</a> &middot;
+    <a href="#how-it-works">How it works</a> &middot;
+    <a href="#development">Development</a> &middot;
+    <a href="#license">License</a>
+  </p>
+</div>
 
 Point it at a deployed Fumadocs URL (or a local Fumadocs repo) and your AI
 assistant gets seven tools to search, list, and read the docs: over the
