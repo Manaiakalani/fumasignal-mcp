@@ -14,6 +14,7 @@
     <a href="#development">Development</a> &middot;
     <a href="#license">License</a>
   </p>
+  <img src="docs/assets/hero.png" alt="fumasignal-mcp screenshot" width="800" />
 </div>
 
 Point it at a deployed Fumadocs URL (or a local Fumadocs repo) and your AI
