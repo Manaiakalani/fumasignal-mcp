@@ -37,7 +37,7 @@ exactly what this server does for your docs.
 - 💾 **Local mode**: point at a Fumadocs repo on disk for offline / pre-deploy use.
 - 🔎 **7 tools**: `search_docs`, `list_pages`, `get_page`, `get_section`,
   `get_toc`, `get_meta`, `get_llms_txt`.
-- 📦 **Single binary**: `npx -y fumasignal-mcp --url https://your-docs.com`.
+- 📦 **Zero-install CLI**: `npx -y fumasignal-mcp --url https://your-docs.com`.
 - 🔒 **Read-only**: never mutates your docs.
 - 🧪 **Well-tested**: 280+ unit tests, fixtures for the search/sitemap/HTML paths.
 
@@ -172,13 +172,19 @@ or a slug under the docs prefix.
 -h, --help                Show help
 ```
 
-Every flag also reads from a corresponding `FUMASIGNAL_*` env var:
-`FUMASIGNAL_URL`, `FUMASIGNAL_LOCAL`, `FUMASIGNAL_SEARCH_PATH`,
-`FUMASIGNAL_DOCS_PREFIX`, `FUMASIGNAL_CONTENT_DIR`, `FUMASIGNAL_AUTH_HEADER`,
-`FUMASIGNAL_CACHE_TTL`. An explicit CLI flag always takes precedence over its
-env var. There's also `FUMASIGNAL_LOG_LEVEL` (default: `info`; any
-[pino level](https://getpino.io/#/docs/api?id=levels) works), which has no
-CLI-flag equivalent.
+Every flag also reads from a corresponding `FUMASIGNAL_*` env var, and an
+explicit CLI flag always takes precedence over its env var:
+
+| Env var | Equivalent flag | Default |
+| --- | --- | --- |
+| `FUMASIGNAL_URL` | `--url` | — (remote mode needs this) |
+| `FUMASIGNAL_LOCAL` | `--local` | — |
+| `FUMASIGNAL_SEARCH_PATH` | `--search-path` | `/api/search` |
+| `FUMASIGNAL_DOCS_PREFIX` | `--docs-prefix` | `/docs` |
+| `FUMASIGNAL_CONTENT_DIR` | `--content-dir` | `content/docs` |
+| `FUMASIGNAL_AUTH_HEADER` | `--auth-header` | — |
+| `FUMASIGNAL_CACHE_TTL` | `--cache-ttl` | `300000` (ms) |
+| `FUMASIGNAL_LOG_LEVEL` | _(none)_ | `info` (any [pino level](https://getpino.io/#/docs/api?id=levels)) |
 
 ### Examples
 
@@ -223,6 +229,22 @@ Walks `<root>/content/docs/**/*.{md,mdx}` and parses frontmatter via
 maps to the docs root. Search uses heading-weighted token scoring.
 
 ---
+
+## Project structure
+
+```text
+fumasignal-mcp/
+├── src/
+│   ├── index.ts            # Entry point (stdio transport)
+│   ├── cli.ts              # Flag / env parsing
+│   ├── server.ts           # MCP server and the seven tool definitions
+│   ├── lib/                # Cache, frontmatter, HTML→Markdown, sitemap, net safety, logging
+│   └── sources/            # Remote (Orama/sitemap/HTTP) and local (filesystem) sources
+├── test/                   # Vitest unit tests (network mocked via fetchImpl)
+├── examples/               # Ready-made MCP client configs
+├── docs/assets/            # README logo and hero image
+└── scripts/                # Release helper scripts
+```
 
 ## Compatibility
 
@@ -274,6 +296,12 @@ npm run build          # tsup → dist/
 npm run check          # typecheck + lint + test + build, in one go
 npm run inspector -- --url https://fumadocs.dev   # MCP Inspector against dist/
 ```
+
+CI (`.github/workflows/ci.yml`) runs `typecheck`, `lint`, `test`, and `build` across
+Node 22 and 24 on Linux, macOS, and Windows, smoke-tests the built CLI on the
+Node 22.19.0 floor, and gates on `npm audit --audit-level=high`. Releases are
+managed with [Changesets](https://github.com/changesets/changesets); see
+[CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
 Contributions welcome: please open an issue first for non-trivial changes.
 
