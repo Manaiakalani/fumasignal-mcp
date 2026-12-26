@@ -12,6 +12,7 @@
     <a href="#quick-start">Quick start</a> &middot;
     <a href="#how-it-works">How it works</a> &middot;
     <a href="#development">Development</a> &middot;
+    <a href="#contributing">Contributing</a> &middot;
     <a href="#license">License</a>
   </p>
   <img src="docs/assets/hero.png" alt="fumasignal-mcp screenshot" width="800" />
@@ -303,10 +304,30 @@ Node 22.19.0 floor, and gates on `npm audit --audit-level=high`. Releases are
 managed with [Changesets](https://github.com/changesets/changesets); see
 [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
-Contributions welcome: please open an issue first for non-trivial changes.
+---
+
+## Contributing
+
+Contributions are welcome! Please open an issue first for non-trivial changes,
+then follow [CONTRIBUTING.md](CONTRIBUTING.md): branch from `main`, add tests,
+run `npm run check` (typecheck + lint + test + build), and add a changeset with
+`npx changeset` so the release workflow can pick it up.
+
+- **Ready-made client configs:** [`examples/`](examples) has copy-paste configs
+  for Claude Desktop, VS Code / Copilot, and local mode.
+- **Release history:** [CHANGELOG.md](CHANGELOG.md).
+- **Issues & ideas:** [github.com/Manaiakalani/fumasignal-mcp/issues](https://github.com/Manaiakalani/fumasignal-mcp/issues).
+- **npm package:** [`fumasignal-mcp`](https://www.npmjs.com/package/fumasignal-mcp).
+
+**Keywords:** MCP server, Model Context Protocol, Fumadocs, documentation search
+for AI assistants, Claude Desktop, Claude Code, Cursor, VS Code Copilot,
+Continue.dev, llms.txt, TypeScript, Node.js, npx.
 
 ---
 
 ## License
 
 [MIT](LICENSE) © Manaiakalani
+
+This is an unofficial, third-party project, not affiliated with the Fumadocs
+project.
