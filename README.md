@@ -13,7 +13,8 @@
     <a href="#how-it-works">How it works</a> &middot;
     <a href="#development">Development</a> &middot;
     <a href="#contributing">Contributing</a> &middot;
-    <a href="#license">License</a>
+    <a href="#license">License</a> &middot;
+    <a href="llms.txt">llms.txt</a>
   </p>
   <img src="docs/assets/hero.png" alt="fumasignal-mcp screenshot" width="800" />
 </div>

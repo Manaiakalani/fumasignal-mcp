@@ -1,0 +1,25 @@
+# fumasignal-mcp
+
+> MCP server that lets AI assistants search and read any Fumadocs documentation site.
+
+Point it at a deployed Fumadocs URL, or at a local Fumadocs repo, and an AI assistant gets seven tools to search, list, and read the docs over the Model Context Protocol. It runs over stdio and is read-only: it never mutates the docs. It is an unofficial, third-party project and is not affiliated with the Fumadocs project. Requires Node.js 22.19 or newer.
+
+## Docs
+
+- [README](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/README.md): features, client setup, the seven tools, CLI flags and environment variables, how remote and local mode work, compatibility, and troubleshooting
+- [Changelog](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/CHANGELOG.md): release history
+- [Contributing](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/CONTRIBUTING.md): development workflow, tests, and changesets
+- [AGENTS.md](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/AGENTS.md): commands, CI, architecture, and pitfalls for coding agents working in this repo
+
+## Client config examples
+
+- [Claude Desktop config](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/examples/claude-desktop.json): ready-made MCP client config for Claude Desktop
+- [VS Code MCP config](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/examples/vscode-mcp.json): ready-made MCP config for VS Code
+- [Local mode config](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/examples/local-mode.json): config that points the server at a local Fumadocs project
+
+## Source
+
+- [CLI flag and environment parsing](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/src/cli.ts): command line flags and the matching FUMASIGNAL_* environment variables
+- [MCP server and tool definitions](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/src/server.ts): the seven tools: search_docs, list_pages, get_page, get_section, get_toc, get_meta, get_llms_txt
+- [Remote source](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/src/sources/remote.ts): reads a deployed Fumadocs site through its search API, sitemap, and page content
+- [Local source](https://github.com/Manaiakalani/fumasignal-mcp/blob/main/src/sources/local.ts): reads Markdown and MDX files from a local Fumadocs project
